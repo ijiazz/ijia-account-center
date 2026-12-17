@@ -62,10 +62,10 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
         return prev.map((item) =>
           item.id === id
             ? {
-              ...item,
-              options: typeof options === "function" ? options(item.options) : options,
-            }
-            : item
+                ...item,
+                options: typeof options === "function" ? options(item.options) : options,
+              }
+            : item,
         );
       });
     },

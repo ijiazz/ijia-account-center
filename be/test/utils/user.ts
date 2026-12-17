@@ -15,9 +15,12 @@ export const getUniqueEmail = async (base: string) => {
 
 export async function prepareUniqueUser(nickname: string, option: PrepareUserOption = {}): Promise<UserToken> {
   const info = await newTestUser(nickname, option);
-  const { token } = await signAccessToken({ type: AuthTokenType.User, userId: info.id }, {
-    survivalSeconds: 60 * 100 * 60,
-  });
+  const { token } = await signAccessToken(
+    { type: AuthTokenType.User, userId: info.id },
+    {
+      survivalSeconds: 60 * 100 * 60,
+    },
+  );
   return {
     ...info,
     token,

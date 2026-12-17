@@ -27,23 +27,23 @@ export function CaptchaPanel(props: CaptchaPanelProps) {
   return (
     <div>
       <h4>{title}</h4>
-      {isError
-        ? <Result status="error" title={errorMessage} style={{ minHeight: 316 }} />
-        : (
-          <div className={WrapperCSS}>
-            {imageList.map((src, index) => {
-              const checked = selected.has(index);
-              return (
-                <div key={src + index} className={cx(CaptchaItem, { checked })}>
-                  <img className="captcha-img" src={src} onClick={() => onCheck(index)} />
-                  {checked
-                    ? <CheckCircleTwoTone className="checked-icon" twoToneColor={theme.colorSuccess} />
-                    : undefined}
-                </div>
-              );
-            })}
-          </div>
-        )}
+      {isError ? (
+        <Result status="error" title={errorMessage} style={{ minHeight: 316 }} />
+      ) : (
+        <div className={WrapperCSS}>
+          {imageList.map((src, index) => {
+            const checked = selected.has(index);
+            return (
+              <div key={src + index} className={cx(CaptchaItem, { checked })}>
+                <img className="captcha-img" src={src} onClick={() => onCheck(index)} />
+                {checked ? (
+                  <CheckCircleTwoTone className="checked-icon" twoToneColor={theme.colorSuccess} />
+                ) : undefined}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

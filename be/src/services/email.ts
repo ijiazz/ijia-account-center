@@ -12,10 +12,10 @@ export class EmailSender {
       port: config.serverPort,
       auth: config.auth
         ? {
-          type: "login",
-          user: config.auth.user,
-          pass: config.auth.password,
-        }
+            type: "login",
+            user: config.auth.user,
+            pass: config.auth.password,
+          }
         : undefined,
     });
     this.form = { address: config.emailFrom, name: config.senderName };

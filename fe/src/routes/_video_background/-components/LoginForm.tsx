@@ -26,10 +26,12 @@ type Msg = {
   type?: "info" | "success" | "error" | "warning";
   title: string;
 };
-const defaultMessage: Msg | undefined = CAN_HASH_PASSWORD ? undefined : {
-  type: "warning",
-  title: "当前环境无法对密码进行加密，你的密码将以明文发送到服务器！",
-};
+const defaultMessage: Msg | undefined = CAN_HASH_PASSWORD
+  ? undefined
+  : {
+      type: "warning",
+      title: "当前环境无法对密码进行加密，你的密码将以明文发送到服务器！",
+    };
 
 export function LoginForm() {
   const form = useForm<LoginFormValues>({
@@ -44,7 +46,11 @@ export function LoginForm() {
   const navigate = useNavigate();
 
   const [captchaModalOpen, setCaptchaModalOpen] = useState(false);
-  const { handleLogin: submitLogin, loginLoading, success } = useLogin({
+  const {
+    handleLogin: submitLogin,
+    loginLoading,
+    success,
+  } = useLogin({
     onField(result) {
       setMessageText({ title: result.message ?? "登录失败", type: "error" });
     },

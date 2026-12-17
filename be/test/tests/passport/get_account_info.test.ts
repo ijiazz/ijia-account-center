@@ -10,13 +10,11 @@ beforeEach<Context>(async ({ hono }) => {
 test("获取用户信息", async function ({ api, publicDbPool }) {
   const alice = await prepareUniqueUser("alice");
 
-  await expect(apiGetAccountInfo(api, { token: alice.token })).resolves.toMatchObject(
-    {
-      user_id: alice.id.toString(),
-      email: alice.email,
-      nickname: alice.nickname,
-    } satisfies Partial<AccountInfo>,
-  );
+  await expect(apiGetAccountInfo(api, { token: alice.token })).resolves.toMatchObject({
+    user_id: alice.id.toString(),
+    email: alice.email,
+    nickname: alice.nickname,
+  } satisfies Partial<AccountInfo>);
 });
 test("没有登录不能获取用户信息", async function ({ api, publicDbPool }) {
   await expect(apiGetAccountInfo(api)).responseStatus(401);

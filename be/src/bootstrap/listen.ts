@@ -21,7 +21,7 @@ export function listenHttpServer(hono: Hono, { hostname, port, https }: ListenOp
       resolve({
         close(force) {
           return new Promise<void>((resolve, reject) => {
-            server.close((error) => error ? reject(error) : resolve());
+            server.close((error) => (error ? reject(error) : resolve()));
             if (force) server.closeAllConnections();
           });
         },

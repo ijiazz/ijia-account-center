@@ -7,7 +7,7 @@ IJIA Account Center 是 IJIA 学院的账号中心仓库，包含前端页面、
 | 目录     | 说明                                              |
 | -------- | ------------------------------------------------- |
 | `fe/`    | 前端，React + TanStack Router + Ant Design + Vite |
-| `be/`    | 后端，Node.js 26 + Hono                                 |
+| `be/`    | 后端，Node.js 26 + Hono                           |
 | `dto/`   | 前后端共享 DTO 与接口类型                         |
 | `e2e/`   | Playwright 端到端测试                             |
 | `build/` | Dockerfile、Nginx 配置与镜像构建资源              |

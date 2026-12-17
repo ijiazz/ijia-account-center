@@ -80,9 +80,9 @@ export class MaintenanceEvent extends Event {
   /** 返回格式 YYYY年MM月DD日HH:mm */
   static #dateToString(date: Date): string {
     const pad = (n: number) => n.toString().padStart(2, "0");
-    return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日${pad(date.getHours())}:${
-      pad(date.getMinutes())
-    }`;
+    return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日${pad(date.getHours())}:${pad(
+      date.getMinutes(),
+    )}`;
   }
   /**
    * range格式：两个已“/”分隔的 ISO 时间

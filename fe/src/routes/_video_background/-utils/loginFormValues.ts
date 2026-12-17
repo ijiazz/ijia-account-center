@@ -64,7 +64,11 @@ export type UserLoginOption = {
 export function useLogin(options: UserLoginOption) {
   const { onField, onSuccess } = options;
   const modals = useModal();
-  const { isPending: loginLoading, mutateAsync, data } = useMutation({
+  const {
+    isPending: loginLoading,
+    mutateAsync,
+    data,
+  } = useMutation({
     mutationFn: async (param: UserLoginParam) => {
       const result = await api["/passport/login"].post({ body: param, allowFailed: true, [IGNORE_ERROR_MSG]: true });
       return result;

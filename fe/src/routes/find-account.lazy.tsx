@@ -45,29 +45,26 @@ export function RouteComponent(props: FindAccountProps) {
             ]}
           />
           <main>
-            {step < 1
-              ? (
-                <Email
-                  disabled={step !== 0}
-                  onOk={() => {
-                    timer.start();
-                    setStep(1);
-                  }}
-                />
-              )
-              : (
-                <Result
-                  status="success"
-                  title="完成"
-                  subTitle="密码已重置"
-                  extra={
-                    <Link className="e2e-go-to-login" to={ROUTES.Login}>
-                      转跳到登录（{timer.resetTime}）
-                    </Link>
-                  }
-                >
-                </Result>
-              )}
+            {step < 1 ? (
+              <Email
+                disabled={step !== 0}
+                onOk={() => {
+                  timer.start();
+                  setStep(1);
+                }}
+              />
+            ) : (
+              <Result
+                status="success"
+                title="完成"
+                subTitle="密码已重置"
+                extra={
+                  <Link className="e2e-go-to-login" to={ROUTES.Login}>
+                    转跳到登录（{timer.resetTime}）
+                  </Link>
+                }
+              ></Result>
+            )}
           </main>
         </div>
       </MaskBoard>
