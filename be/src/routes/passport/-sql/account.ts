@@ -48,12 +48,10 @@ export async function changeAccountEmail(userId: number, newEmail: string) {
       .set({ email: v(newEmail) })
       .where([
         `id=${v(userId)}`,
-        `NOT EXISTS ${
-          select("*")
-            .from("public.user")
-            .where(`email=${v(newEmail)}`)
-            .toSelect()
-        }`,
+        `NOT EXISTS ${select("*")
+          .from("public.user")
+          .where(`email=${v(newEmail)}`)
+          .toSelect()}`,
         "NOT is_deleted",
       ]),
   );

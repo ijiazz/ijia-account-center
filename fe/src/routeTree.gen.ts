@@ -9,18 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root.tsx'
-import { Route as LogoutRouteImport } from './routes/logout.tsx'
-import { Route as FindAccountRouteImport } from './routes/find-account.tsx'
-import { Route as Video_backgroundRouteRouteImport } from './routes/_video_background/route.tsx'
 import { Route as IndexRouteImport } from './routes/index.tsx'
-import { Route as SecurityIndexRouteImport } from './routes/security/index.tsx'
-import { Route as Video_backgroundSignupRedirectRouteImport } from './routes/_video_background/signup-redirect.tsx'
-import { Route as Video_backgroundSignupRouteImport } from './routes/_video_background/signup.tsx'
+import { Route as Video_backgroundRouteRouteImport } from './routes/_video_background/route.tsx'
+import { Route as FindAccountRouteImport } from './routes/find-account.tsx'
+import { Route as LogoutRouteImport } from './routes/logout.tsx'
 import { Route as Video_backgroundLoginRouteImport } from './routes/_video_background/login.tsx'
+import { Route as Video_backgroundSignupRouteImport } from './routes/_video_background/signup.tsx'
+import { Route as Video_backgroundSignupRedirectRouteImport } from './routes/_video_background/signup-redirect.tsx'
+import { Route as SecurityIndexRouteImport } from './routes/security/index.tsx'
 
-const LogoutRoute = LogoutRouteImport.update({
-  id: '/logout',
-  path: '/logout',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Video_backgroundRouteRoute = Video_backgroundRouteRouteImport.update({
+  id: '/_video_background',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FindAccountRoute = FindAccountRouteImport.update({
@@ -30,28 +34,16 @@ const FindAccountRoute = FindAccountRouteImport.update({
 } as any).lazy(() =>
   import('./routes/find-account.lazy.tsx').then((d) => d.Route),
 )
-const Video_backgroundRouteRoute = Video_backgroundRouteRouteImport.update({
-  id: '/_video_background',
+const LogoutRoute = LogoutRouteImport.update({
+  id: '/logout',
+  path: '/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
+const Video_backgroundLoginRoute = Video_backgroundLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => Video_backgroundRouteRoute,
 } as any)
-const SecurityIndexRoute = SecurityIndexRouteImport.update({
-  id: '/security/',
-  path: '/security/',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() =>
-  import('./routes/security/index.lazy.tsx').then((d) => d.Route),
-)
-const Video_backgroundSignupRedirectRoute =
-  Video_backgroundSignupRedirectRouteImport.update({
-    id: '/signup-redirect',
-    path: '/signup-redirect',
-    getParentRoute: () => Video_backgroundRouteRoute,
-  } as any)
 const Video_backgroundSignupRoute = Video_backgroundSignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -59,11 +51,19 @@ const Video_backgroundSignupRoute = Video_backgroundSignupRouteImport.update({
 } as any).lazy(() =>
   import('./routes/_video_background/signup.lazy.tsx').then((d) => d.Route),
 )
-const Video_backgroundLoginRoute = Video_backgroundLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => Video_backgroundRouteRoute,
-} as any)
+const Video_backgroundSignupRedirectRoute =
+  Video_backgroundSignupRedirectRouteImport.update({
+    id: '/signup-redirect',
+    path: '/signup-redirect',
+    getParentRoute: () => Video_backgroundRouteRoute,
+  } as any)
+const SecurityIndexRoute = SecurityIndexRouteImport.update({
+  id: '/security/',
+  path: '/security/',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/security/index.lazy.tsx').then((d) => d.Route),
+)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -135,18 +135,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/logout': {
-      id: '/logout'
-      path: '/logout'
-      fullPath: '/logout'
-      preLoaderRoute: typeof LogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/find-account': {
-      id: '/find-account'
-      path: '/find-account'
-      fullPath: '/find-account'
-      preLoaderRoute: typeof FindAccountRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_video_background': {
@@ -156,25 +149,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Video_backgroundRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/find-account': {
+      id: '/find-account'
+      path: '/find-account'
+      fullPath: '/find-account'
+      preLoaderRoute: typeof FindAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/security/': {
-      id: '/security/'
-      path: '/security'
-      fullPath: '/security/'
-      preLoaderRoute: typeof SecurityIndexRouteImport
+    '/logout': {
+      id: '/logout'
+      path: '/logout'
+      fullPath: '/logout'
+      preLoaderRoute: typeof LogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_video_background/signup-redirect': {
-      id: '/_video_background/signup-redirect'
-      path: '/signup-redirect'
-      fullPath: '/signup-redirect'
-      preLoaderRoute: typeof Video_backgroundSignupRedirectRouteImport
+    '/_video_background/login': {
+      id: '/_video_background/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof Video_backgroundLoginRouteImport
       parentRoute: typeof Video_backgroundRouteRoute
     }
     '/_video_background/signup': {
@@ -184,12 +177,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Video_backgroundSignupRouteImport
       parentRoute: typeof Video_backgroundRouteRoute
     }
-    '/_video_background/login': {
-      id: '/_video_background/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof Video_backgroundLoginRouteImport
+    '/_video_background/signup-redirect': {
+      id: '/_video_background/signup-redirect'
+      path: '/signup-redirect'
+      fullPath: '/signup-redirect'
+      preLoaderRoute: typeof Video_backgroundSignupRedirectRouteImport
       parentRoute: typeof Video_backgroundRouteRoute
+    }
+    '/security/': {
+      id: '/security/'
+      path: '/security'
+      fullPath: '/security/'
+      preLoaderRoute: typeof SecurityIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }

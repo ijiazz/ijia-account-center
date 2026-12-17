@@ -1,5 +1,6 @@
 temp/
 node_modules/
+*.tsbuildinfo
 dist/
 web_dto/docs/api/
 web/.*

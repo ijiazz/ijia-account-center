@@ -1,6 +1,6 @@
 {
   "recommendations": [
-    "denoland.vscode-deno",
+    "oxc.oxc-vscode",
     "styled-components.vscode-styled-components",
     "vitest.explorer",
     "ms-playwright.playwright"

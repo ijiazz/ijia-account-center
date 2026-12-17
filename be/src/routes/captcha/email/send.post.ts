@@ -16,14 +16,12 @@ import { imageCaptchaReplyChecker } from "../-utils/check.ts";
 const inputSchema = {
   captchaReply: imageCaptchaReplyChecker(),
   email: emailChecker,
-  actionType: enumType(
-    [
-      EmailCaptchaActionType.changeEmail,
-      EmailCaptchaActionType.signup,
-      EmailCaptchaActionType.resetPassword,
-      EmailCaptchaActionType.login,
-    ] as const,
-  ), // just for type check
+  actionType: enumType([
+    EmailCaptchaActionType.changeEmail,
+    EmailCaptchaActionType.signup,
+    EmailCaptchaActionType.resetPassword,
+    EmailCaptchaActionType.login,
+  ] as const), // just for type check
 } satisfies ExpectType;
 
 export default routeGroup.create({

@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import legacy from "@vitejs/plugin-legacy";
-import deno from "@deno/vite-plugin";
 
 const API_ORIGIN = process.env.API_ORIGIN || "http://localhost:3000";
 const buildTime = Date.now();
@@ -32,7 +31,6 @@ export default defineConfig({
       addExtensions: true,
     }),
     react(),
-    deno(),
     legacy({
       renderLegacyChunks: false,
       polyfills: false,

@@ -1,0 +1,29 @@
+{
+  "name": "ijia-account-center",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fmt": "oxfmt --write .",
+    "check:fmt": "oxfmt --check .",
+    "check:type": "tsc -b",
+    "test": "pnpm --filter @ijia/account-be test",
+    "build": "pnpm -r run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "oxfmt": "^0.83.0",
+    "typescript": "^7.0.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.29.0",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^26.0.0",
+      "onFail": "download"
+    }
+  }
+}

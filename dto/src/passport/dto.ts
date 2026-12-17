@@ -31,13 +31,13 @@ export enum UserIdentifierType {
 }
 export type LoginUserIdentifier =
   | {
-    userId: number;
-    type: UserIdentifierType.userId;
-  }
+      userId: number;
+      type: UserIdentifierType.userId;
+    }
   | {
-    email: string;
-    type: UserIdentifierType.email;
-  };
+      email: string;
+      type: UserIdentifierType.email;
+    };
 
 export type UserLoginCommonParam = {
   /** 如果为 true, 则保留用户登录状态，否则关闭窗口后需要重新登录 */
@@ -56,9 +56,7 @@ export type UserLoginByEmailCaptchaParam = {
   emailCaptcha: EmailCaptchaReply;
 };
 
-export type UserLoginParam =
-  & UserLoginCommonParam
-  & (UserLoginByEmailCaptchaParam | UserLoginByPasswordParam);
+export type UserLoginParam = UserLoginCommonParam & (UserLoginByEmailCaptchaParam | UserLoginByPasswordParam);
 
 export enum LoginMethod {
   password = "password",

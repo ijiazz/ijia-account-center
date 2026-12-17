@@ -45,8 +45,10 @@ test("不能使用 news 的验证码来验证 bob 的邮箱", async function ({ 
 test("邮箱已被注册，尝试修改发送将无法发送验证码", async function ({ api, publicDbPool }) {
   const alice = await prepareUniqueUser("alice");
   const bob = await prepareUniqueUser("bob");
-  await expect(mockSendEmailCaptcha(api, alice.email, EmailCaptchaActionType.changeEmail), "邮箱已被注册")
-    .responseStatus(406);
+  await expect(
+    mockSendEmailCaptcha(api, alice.email, EmailCaptchaActionType.changeEmail),
+    "邮箱已被注册",
+  ).responseStatus(406);
 });
 test("邮箱不能修改成已注册的邮箱", async function ({ api, publicDbPool }) {
   const alice = await prepareUniqueUser("alice");

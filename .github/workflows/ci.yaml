@@ -7,19 +7,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: denoland/setup-deno@v2
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          deno-version: v2
+          runtime: node@26
           cache: true
-      - name: check format
-        run: deno task check:fmt
 
-      - name: setup
-        run: deno task setup
+      - name: check format
+        run: pnpm run check:fmt
 
       - name: check type
-        run: deno task check:type
+        if: always()
+        run: pnpm run check:type
 
   test-api:
     runs-on: ubuntu-latest
@@ -45,16 +44,14 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
     steps:
-      - uses: actions/checkout@v6
-      - uses: denoland/setup-deno@v2
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          deno-version: v2
+          runtime: node@26
           cache: true
-      - name: install
-        run: deno install --frozen
-        working-directory: ./be
+
       - name: Test
-        run: deno task test
+        run: pnpm run test
         env:
           PG_URL: pg://${{env.POSTGRES_USER}}:${{env.POSTGRES_PASSWORD}}@127.0.0.1:5432/${{env.POSTGRES_DB}}
         working-directory: ./be

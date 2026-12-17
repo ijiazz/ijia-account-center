@@ -110,9 +110,9 @@ export interface FormItemProps {
   description?:
     | string
     | {
-      label: string;
-      tooltip?: boolean;
-    };
+        label: string;
+        tooltip?: boolean;
+      };
   rightSelection?: React.ReactNode;
 }
 export function FormItem(props: FormItemProps) {

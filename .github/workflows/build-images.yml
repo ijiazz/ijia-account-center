@@ -1,0 +1,22 @@
+name: Build Images
+on:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build images
+        run: docker compose build account-center-be
+
+      - name: Export image
+        run: docker save -o account-center-be.tar ijia/account-center-be
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: account-center-be-image
+          path: account-center-be.tar
+          overwrite: true
