@@ -7,14 +7,14 @@ IJIA Account Center 是 IJIA 学院的账号中心仓库，包含前端页面、
 | 目录     | 说明                                              |
 | -------- | ------------------------------------------------- |
 | `fe/`    | 前端，React + TanStack Router + Ant Design + Vite |
-| `be/`    | 后端，Deno + Hono                                 |
+| `be/`    | 后端，Node.js 26 + Hono                                 |
 | `dto/`   | 前后端共享 DTO 与接口类型                         |
 | `e2e/`   | Playwright 端到端测试                             |
 | `build/` | Dockerfile、Nginx 配置与镜像构建资源              |
 
 ## 环境要求
 
-- Deno 2.7.x，建议与仓库内 Docker 镜像保持一致
+- Node.js 26、pnpm 12
 - Docker / Docker Compose
 - 本地开发时可用的 PostgreSQL 与 Redis，或者直接使用仓库内的容器
 
@@ -32,14 +32,9 @@ docker compose up --build -d
 
 - `ijiadb`：PostgreSQL，宿主机端口 `5442`
 - `redis`：Redis
-- `account-center-be`：后端 API，宿主机端口 `9003`
-- `account-center-fe`：前端页面，宿主机端口 `9002`（HTTP）和 `9001`（HTTPS）
+- `account-center-be`：后端 API，http://localhost:3000
 
-启动后可访问：
-
-- 前端：http://localhost:9002
-- 前端 HTTPS：https://localhost:9001
-- 后端 API：http://localhost:9003
+前端按下方本地开发步骤启动。
 
 停止服务：
 
@@ -49,11 +44,11 @@ docker compose down
 
 ### 本地开发
 
-安装依赖依赖，在各子项目目录执行 `deno install`
+在仓库根目录执行 `pnpm install` 安装全部 workspace 依赖。使用 `pnpm check:type` 检查类型，`pnpm check:fmt` 检查格式，`pnpm fmt` 使用 oxfmt 格式化。
 
 #### 启动后端
 
-后端入口为 `be/src/main.ts`，在 be 目录下执行 `deno task start` 即可启动后端服务
+在 `be/` 目录下执行 `pnpm dev` 直接运行 TypeScript 源码。生产环境先执行 `pnpm build`，再执行 `pnpm start` 运行 Rolldown 构建的 JavaScript。
 
 常用环境变量：
 
@@ -73,7 +68,7 @@ docker compose down
 
 ```sh
 cd fe
-deno task dev
+pnpm run dev
 ```
 
 ## 配置文件
@@ -91,7 +86,7 @@ deno task dev
 
 ## 单元测试
 
-后端单元测试默认使用本地 PostgreSQL，并以 `pg://postgres@127.0.0.1:5432/postgres`
+在仓库根目录执行 `pnpm test`。后端单元测试默认使用本地 PostgreSQL，并以 `pg://postgres@127.0.0.1:5432/postgres`
 作为管理连接。若本地端口或账号不同，可通过环境变量 `PG_URL` 覆盖。
 
 ### E2E
@@ -100,7 +95,7 @@ deno task dev
 
 ```sh
 cd e2e
-deno task e2e:run
+pnpm run e2e:run
 ```
 
 可选环境变量：
@@ -112,5 +107,5 @@ deno task e2e:run
 
 ```sh
 cd e2e
-deno task e2e:local
+pnpm run e2e:local
 ```

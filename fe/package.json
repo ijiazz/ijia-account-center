@@ -1,0 +1,35 @@
+{
+  "name": "@ijia/account-fe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:type": "tsc -p tsconfig.json",
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.2.2",
+    "@asla/hofetch": "jsr:@asla/hofetch@^0.0.2",
+    "@emotion/css": "^11.13.5",
+    "@ijia/account-dto": "workspace:*",
+    "@sentry/react": "^10.52.0",
+    "@tanstack/react-query": "^5.100.9",
+    "@tanstack/react-router": "^1.169.2",
+    "antd": "^6.3.7",
+    "js-cookie": "^3.0.5",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-hook-form": "^7.75.0"
+  },
+  "devDependencies": {
+    "@tanstack/router-plugin": "^1.167.35",
+    "@types/js-cookie": "^3.0.6",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-legacy": "^8.0.1",
+    "@vitejs/plugin-react": "^6.0.1",
+    "terser": "^5.44.0",
+    "vite": "^8.0.11"
+  }
+}

@@ -4,7 +4,6 @@ import { AppConfig, checkConfig } from "./config_check.ts";
 import * as jsonc from "@std/jsonc";
 import { ENV } from "./env.ts";
 import { getCheckTypeErrorReason } from "@asla/wokao";
-import { unrefTimer } from "@/lib/timer.ts";
 
 const rootDir = path.resolve(import.meta.dirname!, "../..");
 const configFilePath = path.join(rootDir, "config.jsonc");
@@ -37,7 +36,7 @@ class Watcher {
             },
           );
         }, 1000);
-        unrefTimer(timer);
+        timer.unref();
       }
     }
   }

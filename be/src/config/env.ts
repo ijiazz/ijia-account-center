@@ -1,6 +1,7 @@
 import { RunMode } from "./const.ts";
+import process from "node:process";
 
-const env = Deno.env.toObject() as Record<string, string>;
+const env = process.env;
 
 const MODE: RunMode = Boolean(env.VITEST) ? RunMode.Test : ((env.MODE ?? RunMode.E2E) as RunMode);
 function getJwtKey() {

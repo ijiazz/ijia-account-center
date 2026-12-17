@@ -1,3 +1,6 @@
+import { getRequestListener } from "@hono/node-server";
+import { createServer } from "node:http";
+import { createServer as createSecureServer } from "node:https";
 import { Hono } from "hono";
 export type ListenOption = {
   port: number;
@@ -8,26 +11,21 @@ export type AppServer = {
   close(force?: boolean): Promise<void>;
 };
 
-export function listenHttpServer(hono: Hono, listenOption: ListenOption) {
-  return new Promise<AppServer>(function (resolve, reject) {
-    const { https: httpsOptions = { key: undefined, cert: undefined } } = listenOption;
-    const serve = Deno.serve(
-      {
-        onListen: () => {
-          const server: AppServer = {
-            close(force) {
-              if (force) serve.unref();
-              return serve.shutdown();
-            },
-          };
-          resolve(server);
+export function listenHttpServer(hono: Hono, { hostname, port, https }: ListenOption) {
+  return new Promise<AppServer>((resolve, reject) => {
+    const listener = getRequestListener(hono.fetch);
+    const server = https ? createSecureServer(https, listener) : createServer(listener);
+    server.once("error", reject);
+    server.listen(port, hostname, () => {
+      server.off("error", reject);
+      resolve({
+        close(force) {
+          return new Promise<void>((resolve, reject) => {
+            server.close((error) => error ? reject(error) : resolve());
+            if (force) server.closeAllConnections();
+          });
         },
-        port: listenOption.port,
-        hostname: listenOption.hostname,
-        key: httpsOptions.key,
-        cert: httpsOptions.cert,
-      },
-      hono.fetch,
-    );
+      });
+    });
   });
 }

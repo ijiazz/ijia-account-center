@@ -1,0 +1,10 @@
+{
+  "printWidth": 120,
+  "ignorePatterns": [
+    "**/.tanstack/**",
+    "**/routeTree.gen.ts",
+    "pnpm-lock.yaml",
+    "**/playwright-report/**",
+    "**/test-results/**"
+  ]
+}

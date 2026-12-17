@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./dto" },
+    { "path": "./be" },
+    { "path": "./fe" },
+    { "path": "./e2e" }
+  ]
+}

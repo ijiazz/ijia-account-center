@@ -1,0 +1,20 @@
+{
+  "name": "@ijia/account-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:type": "tsc -p tsconfig.json",
+    "e2e:local": "playwright test --ui",
+    "e2e:run": "playwright test -c playwright.config.ts",
+    "ci:install-browser": "playwright install chromium --with-deps",
+    "install-all": "playwright install chromium webkit firefox --with-deps"
+  },
+  "devDependencies": {
+    "@asla/hofetch": "jsr:@asla/hofetch@^0.0.2",
+    "@asla/pg": "jsr:@asla/pg@^0.2.4",
+    "@asla/yoursql": "^0.13.1",
+    "@ijia/account-dto": "workspace:*",
+    "@ijia/school-db": "jsr:@ijia/school-db@^0.0.4",
+    "@playwright/test": "^1.55.0"
+  }
+}

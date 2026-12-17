@@ -1,0 +1,9 @@
+packages:
+  - be
+  - dto
+  - e2e
+  - fe
+
+allowBuilds:
+  core-js: false
+  esbuild: true

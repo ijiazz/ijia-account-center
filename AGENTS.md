@@ -1,6 +1,6 @@
-# IJIA School Account Center Copilot Instructions
+# IJIA School Account Center Agent Instructions
 
-本文件用于指导 GitHub Copilot 在本仓库中生成、修改和解释代码时遵循统一约定。
+本文件用于指导 编码代理 在本仓库中生成、修改和解释代码时遵循统一约定。
 
 ## Pull Request 相关
 
@@ -8,9 +8,9 @@
 
 ## 项目概况
 
-- 语言主要为 TypeScript。
+- 语言主要为 TypeScript，使用 pnpm 12 workspace 管理依赖，使用 oxfmt 格式化。
 - 前端位于 `fe/`，使用 React、TanStack Router、Ant Design、Vite。
-- 后端位于 `be/`，使用 Deno + Hono。
+- 后端位于 `be/`，使用 Node.js 26 + Hono。
 - 前后的接口共享类型与 DTO 位于 `dto/`。
 - 单元测试使用 Vitest，E2E 使用 Playwright。
 
@@ -41,7 +41,7 @@
 ## 后端约定
 
 - 后端代码放在 `be/src/` 下，接口实现优先遵循现有 Hono 路由组织结构。 或现有服务层直接重复实现。
-- 新接口或 DTO 变更时，注意同步检查 `web_dto/`、接口类型导出和调用侧是否需要更新。
+- 新接口或 DTO 变更时，注意同步检查 `dto/`、接口类型导出和调用侧是否需要更新。
 - 优先复用现有 SQL 工具、fixture、test util 和路由挂载模式。
 - 错误处理、资源关闭、启动逻辑等基础设施代码应与现有入口风格保持一致。
 

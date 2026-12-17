@@ -48,8 +48,8 @@ export class RedisPool {
   connect(): Promise<RedisPoolConnection> {
     return this.#pool.get() as Promise<any>;
   }
-  close(force?: boolean) {
-    return this.#pool.close(force);
+  close() {
+    return this.#pool.close();
   }
   #getUrl?: () => string | URL;
   #url?: URL;

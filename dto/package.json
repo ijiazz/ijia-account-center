@@ -1,0 +1,12 @@
+{
+  "name": "@ijia/account-dto",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "exports": {
+    ".": "./src/mod.ts"
+  },
+  "scripts": {
+    "check:type": "tsc -p tsconfig.json"
+  }
+}

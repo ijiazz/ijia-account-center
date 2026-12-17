@@ -8,28 +8,18 @@ jobs:
     runs-on: ubuntu-latest
     environment: web
     steps:
-      - uses: actions/checkout@v6
-      - uses: denoland/setup-deno@v2
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          deno-version: v2
+          runtime: node@26
           cache: true
-      - uses: actions/setup-node@v6 # cloudflare/wrangler-action@v3 需要
-        with:
-          node-version: 26
-
-      - run: deno install --frozen
-        working-directory: ./fe
 
       - name: Build
-        run: deno task build
-        working-directory: ./fe
-
-      - name: preinstall wrangler
-        run: deno add npm:wrangler #cloudflare/wrangler-action@v3 不支持 deno，需要提前安装 wrangler
+        run: pnpm run build
         working-directory: ./fe
 
       - name: Deploy
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
