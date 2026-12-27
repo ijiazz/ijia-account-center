@@ -55,7 +55,7 @@ test("邮箱不能修改成已注册的邮箱", async function ({ api, publicDbP
   const alice = await prepareUniqueUser("alice");
   const accountToken = await getAccountToken(api, alice.token);
 
-  const BobEmail = "bob@ijiazz.cn";
+  const BobEmail = await getUniqueEmail("bob");
 
   const emailCaptchaAnswer = await mockSendEmailCaptcha(api, BobEmail, EmailCaptchaActionType.changeEmail);
 

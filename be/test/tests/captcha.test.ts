@@ -11,7 +11,7 @@ beforeEach<Context>(async ({ hono, ijiaDbPool }) => {
   await initCaptcha();
 });
 
-test("创建验证码会话并验证", async function ({ api }) {
+test("创建验证码会话并验证", async function ({ api, ijiaDbPool }) {
   const result = await api["/captcha/image"].post();
 
   const { yes, no, all } = await imageCaptchaService.getAnswer(result.sessionId);
@@ -25,7 +25,7 @@ test("创建验证码会话并验证", async function ({ api }) {
   expect(isPass).toBe(true);
   await expect(imageCaptchaService.imageCaptcha.get(result.sessionId), "验证通过后被删除").resolves.toBeUndefined();
 });
-test("验证错误", async function ({ api }) {
+test("验证错误", async function ({ api, ijiaDbPool }) {
   const result = await api["/captcha/image"].post();
 
   const { no } = await imageCaptchaService.getAnswer(result.sessionId);

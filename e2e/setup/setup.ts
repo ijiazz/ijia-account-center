@@ -1,10 +1,9 @@
+import { statement } from "../../be/src/db/statement.ts";
 import { dbPool } from "@/db/client.ts";
 import { insertIntoValues } from "@/db/utils.ts";
 
 export default async function setup() {
   await initRoles();
-
-  console.log("setup complete");
 }
 
 export async function initRoles() {
@@ -15,5 +14,5 @@ export async function initRoles() {
     .onConflict("id")
     .doNotThing();
 
-  await dbPool.execute(sql);
+  await dbPool.query(statement(sql)).execute();
 }

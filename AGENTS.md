@@ -52,9 +52,16 @@
 - 如果新增接口，理想情况下应补充对应的 API 测试。
 - 前端复杂逻辑至少提供可验证的使用方式、边界条件或必要测试建议。
 
-## 工具与按需阅读
+## SQL 与数据库访问
 
-使用 Node.js 26、pnpm 12 和 tsx。运行 `pnpm check:type`、`pnpm check:fmt`、`pnpm test` 和 `pnpm build`。本地导入保留 .ts 后缀。
+- 使用 @asla/pg 0.3.0。优先使用 @/db/statement.ts 的 sql 模板绑定参数。复杂查询和批量 INSERT 可以使用 @asla/yoursql，使用 statement 包装可信语句。
+- 表名、列名、排序和函数名只能使用固定标识符或白名单。不要把外部输入当作原始 SQL，也不要用 String 对象绕过参数绑定。
+- query 返回延迟读取器。按结果语义调用 rows、row、firstRow、rowCount 或 execute 一次。firstRow 空结果返回 null。
+- 多步写入优先在同一事务顺序执行，复用调用方已有的事务。使用 await using 管理事务，成功后显式 commit。使用 using 管理 borrow 返回的独占连接。
+- 复用 @ijia/school-db/db 的表类型和常量。数据库定义由 school_db 的 sql/init 维护。
 
-- 查询与事务参考 [SQL 指引](./.github/instructions/gen-sql.instructions.md)。
-- 测试与数据库隔离参考 [测试指引](./.github/instructions/gen-test.instructions.md)。
+## 数据库测试
+
+- 使用 Vitest 和现有 test/fixtures/db_connect.ts。通过 @ijia/school-db/testlib 建立独立测试库，保留资源释放与借出连接检查。
+- PG_URL 只指向 postgres 管理库，用于登录和创建或删除本轮临时库。禁止连接 ijia、复用固定测试库、修改管理库或集群角色。
+- 业务查询和初始化仅在新建的随机测试库执行。结束时只清理本轮资源。Redis 测试键使用隔离前缀，禁止清空实例。

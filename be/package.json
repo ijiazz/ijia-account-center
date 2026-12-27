@@ -10,12 +10,13 @@
     "start": "node dist/server/main.mjs"
   },
   "dependencies": {
-    "@asla/pg": "jsr:@asla/pg@^0.2.4",
+    "@asla/pg": "^0.3.2-beta.0",
     "@asla/wokao": "jsr:@asla/wokao@^0.0.3",
     "@asla/yoursql": "0.14.0",
     "@hono/node-server": "^2.0.0",
     "@ijia/account-dto": "workspace:*",
-    "@ijia/school-db": "jsr:@ijia/school-db@^0.0.4",
+    "@ijia/data-store": "^0.0.6-beta.0",
+    "@ijia/school-db": "npm:@ijia/data-store@^0.0.6-beta.0",
     "@redis/client": "^5.12.1",
     "@std/jsonc": "jsr:@std/jsonc@^1.0.2",
     "@std/media-types": "jsr:@std/media-types@^1.1.0",

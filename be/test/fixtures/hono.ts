@@ -1,6 +1,6 @@
 import { createHono } from "@/bootstrap/hono_app.ts";
 import { Hono } from "hono";
-import { DbContext, test as viTest } from "./db_connect.ts";
+import { BaseContext, test as viTest } from "./db_connect.ts";
 import { createFetchSuite, HoFetch, HoFetchStatusError, InferFetchSuite } from "@asla/hofetch";
 import { ApiDefined, REQUEST_AUTH_KEY } from "@ijia/account-dto";
 
@@ -41,7 +41,7 @@ export const test = viTest.extend<HonoContext>({
   },
 });
 
-export type Context = DbContext & HonoContext;
+export type Context = BaseContext & HonoContext;
 
 function getResponseErrorInfo(body: unknown, status: number): string | undefined {
   switch (typeof body) {

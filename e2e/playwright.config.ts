@@ -3,7 +3,7 @@ import process from "node:process";
 
 export const env = {
   WEB_URL: process.env.WEB_URL || "http://localhost:5173",
-  DATABASE_URL: process.env.DATABASE_URL || "pg://postgres@localhost:5432/ijia_test",
+  DATABASE_URL: process.env.DATABASE_URL || "pg://postgres@localhost:5432/test_ijia_public",
 };
 
 export default defineConfig({

@@ -12,6 +12,7 @@ import { update } from "@asla/yoursql";
 import { dbPool } from "@/db/client.ts";
 import { EmailCaptchaActionType, LoginMethod, ResetPasswordParam, UserIdentifierType } from "@ijia/account-dto";
 import { mockSendEmailCaptcha } from "./_mocks/captcha.ts";
+import { prepareUniqueUser } from "#test/utils/user.ts";
 
 const AlicePassword = await hashPasswordFrontEnd("123");
 
@@ -29,7 +30,7 @@ test("重置密码", async function ({ api }) {
 });
 test("重置密码必须传正确的验证码", async function ({ api }) {
   const Alice = await prepareUniqueUser("alice");
-  const Bob = await prepareUniqueUser("bob", AlicePassword);
+  const Bob = await prepareUniqueUser("bob", { password: AlicePassword });
   const newPassword = await hashPasswordFrontEnd("newPassword123"); // 想重置 bob 的密码为 newPassword123
 
   const emailCaptchaAnswer = await mockResetPasswordSendEmailCaptcha(api, Alice.email); // 给 Alice 发重置密码的验证码
@@ -53,7 +54,7 @@ test("重置密码必须传正确的验证码", async function ({ api }) {
 test("已注销账号不能重置密码", async function ({ api }) {
   const Alice = await prepareUniqueUser("alice");
   await dbPool
-    .query(statement(update("public.user").set({ is_deleted: "true" }).where(`id=${Alice.userId}`)))
+    .query(statement(update("public.user").set({ is_deleted: "true" }).where(`id=${Alice.id}`)))
     .execute();
   const emailCaptchaAnswer = await mockResetPasswordSendEmailCaptcha(api, Alice.email);
   const newPassword = await hashPasswordFrontEnd("newPassword123");
@@ -85,10 +86,4 @@ async function mockResetPasswordSendEmailCaptcha(api: Api, email: string) {
   const emailAnswer = await emailCaptchaService.getAnswer(sessionId);
 
   return { code: emailAnswer!.code, sessionId };
-}
-let uniqueId = 1;
-async function prepareUniqueUser(emailName: string, password: string = AlicePassword) {
-  const email = `${emailName}-${uniqueId++}@ijiazz.cn`;
-  const id = await createUser(email, { password, nickname: emailName });
-  return { userId: id, email, password };
 }
