@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { beforeEach, expect } from "vitest";
 import { Api, Context, JWT_TOKEN_KEY, test } from "#test/fixtures/hono.ts";
 import passportRoutes from "@/routes/passport.ts";
@@ -84,7 +85,9 @@ test("修改的邮箱大写字母域名会被转换成小写", async function ({
 test("已注销账号不能修改邮箱", async function ({ api, publicDbPool }) {
   const alice = await prepareUniqueUser("alice");
   const accountToken = await getAccountToken(api, alice.token);
-  await publicDbPool.execute(update("public.user").set({ is_deleted: "true" }).where(`id=${alice.id}`));
+  await publicDbPool
+    .query(statement(update("public.user").set({ is_deleted: "true" }).where(`id=${alice.id}`)))
+    .execute();
   const newEmail = "news@ijiazz.cn";
   const emailCaptchaAnswer = await mockSendEmailCaptcha(api, newEmail, EmailCaptchaActionType.changeEmail);
   const promise = api["/passport/change_email"].post({

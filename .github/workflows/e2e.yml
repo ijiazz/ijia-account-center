@@ -33,7 +33,7 @@ jobs:
       - name: Build remaining local services
         run: docker compose build ijiadb redis
       - name: Start services
-        run: docker compose up -d
+        run: docker compose up -d --wait
 
       - uses: actions/cache@v6 #https://playwright.dev/docs/browsers#managing-browser-binaries
         with:

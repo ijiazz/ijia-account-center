@@ -1,8 +1,8 @@
-import { ExecutableSQL } from "@asla/pg";
+import { statement } from "@/db/statement.ts";
 import { select } from "@asla/yoursql";
 import { dbPool } from "@/db/client.ts";
 
-export function getRandomImageCaptcha(): ExecutableSQL<CaptchaRes[]> {
+export function getRandomImageCaptcha(): Promise<CaptchaRes[]> {
   const t = select("id, type, is_true").from("captcha_picture");
   //TODO: 优化随机行的获取
   //4 张确定值
@@ -11,9 +11,10 @@ export function getRandomImageCaptcha(): ExecutableSQL<CaptchaRes[]> {
   const equivocal = t.where(`is_true IS NULL`).orderBy("RANDOM()").limit(9); // limit 9 避免 certain 数量不足
 
   const sql = `(${certain.toSelect()} UNION ALL ${equivocal.toSelect()}) LIMIT 9`;
-  return dbPool.createQueryableSQL<CaptchaRes, CaptchaRes[]>(sql, (pool, sql) => {
-    return pool.queryRows(sql).then((rows) => rows.sort(() => Math.random() - 0.5));
-  });
+  return dbPool
+    .query(statement<CaptchaRes>(sql))
+    .rows()
+    .then((rows) => rows.sort(() => Math.random() - 0.5));
 }
 export type CaptchaRes = {
   id: string;

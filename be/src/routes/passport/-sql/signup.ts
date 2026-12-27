@@ -1,3 +1,4 @@
+import { dbPool } from "@/db/client.ts";
 import { HttpError } from "@/common/errors.ts";
 import { hashPasswordBackEnd } from "../-services/password.ts";
 import { createUser as getCreateUserSql } from "@ijia/school-db/query";
@@ -12,7 +13,7 @@ export async function createUser(email: string, userInfo: { password?: string; n
     salt = crypto.randomUUID().replaceAll("-", ""); //16byte
     password = await hashPasswordBackEnd(userInfo.password, salt);
   }
-  const res = await getCreateUserSql(email, { nickname, password, salt });
+  const res = await getCreateUserSql(dbPool, email, { nickname, password, salt });
 
   if (!res) throw new HttpError(406, "邮箱已注册");
 

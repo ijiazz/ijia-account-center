@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { beforeEach, expect } from "vitest";
 import { Api, Context, test } from "#test/fixtures/hono.ts";
 
@@ -51,7 +52,9 @@ test("重置密码必须传正确的验证码", async function ({ api }) {
 });
 test("已注销账号不能重置密码", async function ({ api }) {
   const Alice = await prepareUniqueUser("alice");
-  await dbPool.execute(update("public.user").set({ is_deleted: "true" }).where(`id=${Alice.userId}`));
+  await dbPool
+    .query(statement(update("public.user").set({ is_deleted: "true" }).where(`id=${Alice.userId}`)))
+    .execute();
   const emailCaptchaAnswer = await mockResetPasswordSendEmailCaptcha(api, Alice.email);
   const newPassword = await hashPasswordFrontEnd("newPassword123");
 

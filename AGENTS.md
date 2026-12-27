@@ -40,7 +40,7 @@
 
 ## 后端约定
 
-- 后端代码放在 `be/src/` 下，接口实现优先遵循现有 Hono 路由组织结构。 或现有服务层直接重复实现。
+- 后端代码放在 `be/src/` 下，接口实现优先遵循现有 Hono 路由组织结构。
 - 新接口或 DTO 变更时，注意同步检查 `dto/`、接口类型导出和调用侧是否需要更新。
 - 优先复用现有 SQL 工具、fixture、test util 和路由挂载模式。
 - 错误处理、资源关闭、启动逻辑等基础设施代码应与现有入口风格保持一致。
@@ -51,3 +51,10 @@
 - 修复 bug 时，优先添加能复现问题的测试用例。
 - 如果新增接口，理想情况下应补充对应的 API 测试。
 - 前端复杂逻辑至少提供可验证的使用方式、边界条件或必要测试建议。
+
+## 工具与按需阅读
+
+使用 Node.js 26、pnpm 12 和 tsx。运行 `pnpm check:type`、`pnpm check:fmt`、`pnpm test` 和 `pnpm build`。本地导入保留 .ts 后缀。
+
+- 查询与事务参考 [SQL 指引](./.github/instructions/gen-sql.instructions.md)。
+- 测试与数据库隔离参考 [测试指引](./.github/instructions/gen-test.instructions.md)。

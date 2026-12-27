@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { ImageCaptchaQuestion, ImageCaptchaReply } from "@ijia/account-dto";
 import { dbPool } from "@/db/client.ts";
 import { HTTPException } from "hono/http-exception";
@@ -142,14 +143,14 @@ export class ImageCaptchaService {
         .where(`id in (${assertError.map((value) => v(value)).join(",")})`);
 
       if (assertCorrect.length && assertError.length) {
-        await using q = dbPool.begin();
-        await q.query(add);
-        await q.query(sub);
+        await using q = dbPool.begin("READ COMMITTED");
+        await q.query(statement(add)).execute();
+        await q.query(statement(sub)).execute();
         await q.commit();
       } else if (assertCorrect.length) {
-        await dbPool.query(add);
+        await dbPool.query(statement(add)).execute();
       } else if (assertError.length) {
-        await dbPool.query(sub);
+        await dbPool.query(statement(sub)).execute();
       }
     }
     return !!pass;

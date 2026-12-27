@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { beforeEach, expect } from "vitest";
 import { Context, test } from "../fixtures/hono.ts";
 import captchaRoutes, { imageCaptchaService } from "@/routes/captcha.ts";
@@ -52,7 +53,7 @@ test("允许选择不确定的选项", async function ({ api, ijiaDbPool }) {
     .where(`id in (${unknownId.map((id) => v(id)).join(", ")})`)
     .orderBy("id");
 
-  const old = await ijiaDbPool.queryRows(unknownItems);
+  const old = await ijiaDbPool.query(statement(unknownItems)).rows();
   expect(
     old.map((item) => ({ yes_count: item.yes_count, no_count: item.no_count })),
     "初始值为0",
@@ -65,7 +66,7 @@ test("允许选择不确定的选项", async function ({ api, ijiaDbPool }) {
 
   expect(isPass).toBe(true);
 
-  const news = await ijiaDbPool.queryRows(unknownItems);
+  const news = await ijiaDbPool.query(statement(unknownItems)).rows();
 
   expect(
     news.map((item) => item.yes_count),
