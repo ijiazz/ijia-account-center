@@ -131,7 +131,9 @@ test("已删除的用户不能登录", async function ({ api, publicDbPool }) {
 });
 test("黑名单用户不能登录", async function ({ api, publicDbPool }) {
   const info = await prepareUniqueUserWithPwd("alice@ijiazz.cn");
-  await publicDbPool.query(statement(insertIntoValues("user_blacklist", { user_id: info.id, reason: "测试" }))).execute();
+  await publicDbPool
+    .query(statement(insertIntoValues("user_blacklist", { user_id: info.id, reason: "测试" })))
+    .execute();
   await expect(
     loginNoCheckCaptcha(api, {
       user: { userId: info.id, type: UserIdentifierType.userId },

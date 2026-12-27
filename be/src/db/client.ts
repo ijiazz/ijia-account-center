@@ -30,6 +30,9 @@ export const dbPool = new PgPool({
 });
 setDbPool(dbPool);
 
-export function resetDbPool(connectOption: PgNetConnectOptions) {
+export async function resetDbPool(connectOption: PgNetConnectOptions) {
+  await dbPool.close();
   currentConnectOption = connectOption;
+  dbPool.reopen();
+  return dbPool;
 }

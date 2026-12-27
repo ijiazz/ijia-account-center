@@ -10,7 +10,7 @@
     "start": "node dist/server/main.mjs"
   },
   "dependencies": {
-    "@asla/pg": "^0.3.2-beta.0",
+    "@asla/pg": "catalog:",
     "@asla/wokao": "jsr:@asla/wokao@^0.0.3",
     "@asla/yoursql": "0.14.0",
     "@hono/node-server": "^2.0.0",

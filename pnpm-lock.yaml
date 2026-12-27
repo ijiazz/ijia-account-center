@@ -181,6 +181,15 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@asla/pg':
+      specifier: ^0.3.2-beta.2
+      version: 0.3.2-beta.2
+
+overrides:
+  '@ijia/data-store>@asla/pg': ^0.3.2-beta.2
+
 importers:
 
   .:
@@ -204,8 +213,8 @@ importers:
   be:
     dependencies:
       '@asla/pg':
-        specifier: ^0.3.2-beta.0
-        version: 0.3.2-beta.0
+        specifier: 'catalog:'
+        version: 0.3.2-beta.2
       '@asla/wokao':
         specifier: jsr:@asla/wokao@^0.0.3
         version: '@jsr/asla__wokao@0.0.3'
@@ -267,8 +276,8 @@ importers:
         specifier: jsr:@asla/hofetch@^0.0.2
         version: '@jsr/asla__hofetch@0.0.2'
       '@asla/pg':
-        specifier: ^0.3.2-beta.0
-        version: 0.3.2-beta.0
+        specifier: 'catalog:'
+        version: 0.3.2-beta.2
       '@asla/yoursql':
         specifier: ^0.13.1
         version: 0.13.1
@@ -386,8 +395,8 @@ packages:
       react: ^0.14.0 || ^15.0.1 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^0.14.0 || ^15.0.1 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@asla/pg@0.3.2-beta.0':
-    resolution: {integrity: sha512-2JSak87zXYNfzO7PQy+ecFMIUo+K6F5crZBT44o+fcz7O+yGGiALxbtKLRV+c9oktXqvl8kMFQQ1TtzVKh2y2w==}
+  '@asla/pg@0.3.2-beta.2':
+    resolution: {integrity: sha512-ZKRfxanEEvLL7rqQ5gRiyUByMKTByoY46AMw39V55a1R8TmVPTBWVE4isRJRCWo2PNX88UfQgo2emSyBakbo+g==}
     engines: {node: '>=26'}
 
   '@asla/yoursql@0.13.1':
@@ -2898,7 +2907,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       throttle-debounce: 5.0.2
 
-  '@asla/pg@0.3.2-beta.0': {}
+  '@asla/pg@0.3.2-beta.2': {}
 
   '@asla/yoursql@0.13.1': {}
 
@@ -3715,7 +3724,7 @@ snapshots:
 
   '@ijia/data-store@0.0.6-beta.0':
     dependencies:
-      '@asla/pg': 0.3.2-beta.0
+      '@asla/pg': 0.3.2-beta.2
       '@asla/yoursql': 0.14.0
       evlib: 3.1.3
 

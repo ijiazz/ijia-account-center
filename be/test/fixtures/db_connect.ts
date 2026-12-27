@@ -1,4 +1,4 @@
-import { afterAll, test as viTest } from "vitest";
+import { test as viTest } from "vitest";
 import { connectFromNet, PgPool } from "@asla/pg";
 import { createIJiaDb, dropDbIfExists } from "@ijia/school-db/testlib";
 import { DB_CONNECT_INFO, PUBLIC_CONNECT_INFO } from "../utils/db.ts";
@@ -13,26 +13,25 @@ const DB_NAME_PREFIX = "test_ijia_";
 
 export const test = viTest.extend<BaseContext>({
   async publicDbPool({}, use) {
-    resetDbPool(PUBLIC_CONNECT_INFO);
+    await resetDbPool(PUBLIC_CONNECT_INFO);
     await use(dbPool);
   },
   async ijiaDbPool({}, use) {
     const dbName = DB_NAME_PREFIX + VITEST_WORKER_ID;
     await createIJiaDb(DB_CONNECT_INFO, dbName, { dropIfExists: true });
     const testDbConnectInfo = { ...DB_CONNECT_INFO, database: dbName };
-    resetDbPool(testDbConnectInfo);
+    await resetDbPool(testDbConnectInfo);
     await use(dbPool);
     await clearDropDb(dbPool, dbName);
   },
 });
-afterAll(async () => {
-  await dbPool.close();
-});
+
 async function clearDropDb(pool: PgPool, dbName: string) {
   const useCount = pool.totalCount - pool.idleCount + pool.connectingCount;
   if (useCount !== 0) {
     throw new Error("存在未释放的数据库连接");
   }
+  await dbPool.close();
   await using conn = await connectFromNet(DB_CONNECT_INFO);
   await dropDbIfExists(conn, dbName);
 }

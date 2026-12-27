@@ -4,6 +4,12 @@ packages:
   - e2e
   - fe
 
+catalog:
+  "@asla/pg": "^0.3.2-beta.2"
+
+overrides:
+  "@ijia/data-store>@asla/pg": "catalog:"
+
 allowBuilds:
   core-js: false
   esbuild: true
