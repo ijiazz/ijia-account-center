@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { beforeEach, expect } from "vitest";
 import { Api, Context, test } from "#test/fixtures/hono.ts";
 
@@ -26,7 +27,7 @@ test("注册用户", async function ({ api, publicDbPool }) {
   const emailAnswer = await mockSignUpSendEmailCaptcha(api, email);
   const result = await signup(api, { email: email, password: AlicePassword, emailCaptcha: emailAnswer });
   await expect(
-    publicDbPool.queryCount(select({ email: true }).from("public.user").where(`id=${result.userId}`)),
+    publicDbPool.query(statement(select({ email: true }).from("public.user").where(`id=${result.userId}`))).rowCount(),
   ).resolves.toBe(1);
 });
 test("必须传正确的邮件验证码", async function ({ api, publicDbPool }) {

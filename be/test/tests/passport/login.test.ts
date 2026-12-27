@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { beforeEach, expect } from "vitest";
 import { Api, Context, test } from "../../fixtures/hono.ts";
 import passportRoutes from "@/routes/passport.ts";
@@ -114,11 +115,12 @@ test("邮箱或学号不存在，应返回提示", async function ({ api, public
 });
 test("已删除的用户不能登录", async function ({ api, publicDbPool }) {
   const userInfo = await prepareUniqueUserWithPwd("alice@ijiazz.cn");
-  await publicDbPool.execute(
+  const q = statement(
     update("public.user")
       .set({ is_deleted: "true" })
       .where(`id=${v(userInfo.id)}`),
   );
+  await publicDbPool.query(q).execute();
   await expect(
     loginNoCheckCaptcha(api, {
       user: { userId: userInfo.id, type: UserIdentifierType.userId },
@@ -129,7 +131,9 @@ test("已删除的用户不能登录", async function ({ api, publicDbPool }) {
 });
 test("黑名单用户不能登录", async function ({ api, publicDbPool }) {
   const info = await prepareUniqueUserWithPwd("alice@ijiazz.cn");
-  await publicDbPool.execute(insertIntoValues("user_blacklist", { user_id: info.id, reason: "测试" }));
+  await publicDbPool
+    .query(statement(insertIntoValues("user_blacklist", { user_id: info.id, reason: "测试" })))
+    .execute();
   await expect(
     loginNoCheckCaptcha(api, {
       user: { userId: info.id, type: UserIdentifierType.userId },
@@ -140,11 +144,12 @@ test("黑名单用户不能登录", async function ({ api, publicDbPool }) {
 });
 test("无密码直接登录", async function ({ api, publicDbPool }) {
   const userInfo = await prepareUniqueUserWithPwd("alice@ijiazz.cn");
-  await publicDbPool.execute(
+  const q = statement(
     update("public.user")
       .set({ password: "null", pwd_salt: "null" })
       .where(`id=${v(userInfo.id)}`),
   );
+  await publicDbPool.query(q).execute();
 
   const p = loginNoCheckCaptcha(api, {
     user: { email: userInfo.email, type: UserIdentifierType.email },

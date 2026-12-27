@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { ImageCaptchaReply } from "@ijia/account-dto";
 import { createImageCaptchaSession, imageCaptchaService } from "@/routes/captcha.ts";
 import { insertIntoValues } from "@/sql/utils.ts";
@@ -16,7 +17,7 @@ export async function initCaptcha() {
   let i = 0;
   for (; i < 3; i++) captcha[i].is_true = true;
   for (; i < 6; i++) captcha[i].is_true = false;
-  await dbPool.execute(insertIntoValues("captcha_picture", captcha).onConflict("id").doNotThing()); // 前 6 张图片的真假值被确定
+  await dbPool.query(statement(insertIntoValues("captcha_picture", captcha).onConflict("id").doNotThing())).execute(); // 前 6 张图片的真假值被确定
 }
 
 export async function createCaptchaSession(): Promise<ImageCaptchaReply> {

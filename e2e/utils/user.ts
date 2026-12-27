@@ -1,3 +1,4 @@
+import { statement } from "../../be/src/db/statement.ts";
 import { dbPool } from "@/db/client.ts";
 import { createUser } from "@ijia/school-db/query";
 import { api } from "@/utils/fetch.ts";
@@ -13,7 +14,7 @@ const E2E_PASSWORD = {
 
 async function getNextUserId() {
   const sql = v.gen`SELECT nextval(pg_get_serial_sequence('public.user', 'id'))::INT AS id`;
-  const { id: id } = await dbPool.queryFirstRow<{ id: number }>(sql);
+  const { id: id } = await dbPool.query(statement<{ id: number }>(sql)).row();
   return id;
 }
 export async function getUniqueEmail() {
@@ -32,13 +33,14 @@ async function createNewUser(name?: string): Promise<AccountInfo> {
   if (!name) name = `e2e-${id}`;
 
   const email = `e2e-${id}@ijiazz.cn`.toLocaleLowerCase();
-  const res = await createUser(email, {
+  const res = await createUser(dbPool, email, {
     id,
     nickname: name,
     password: E2E_PASSWORD.saved,
     salt: E2E_PASSWORD.salt,
   });
 
+  if (!res) throw new Error("E2E user already exists");
   return {
     id: res.user_id,
     name: name,

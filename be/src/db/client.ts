@@ -1,18 +1,38 @@
-import { PgDbQueryPool } from "@asla/pg";
-import { ENV, RunMode } from "@/config.ts";
-import { setDbPoolConnect } from "@ijia/school-db/query";
+import { setDbPool } from "@ijia/school-db/query";
+import { ENV } from "@/config.ts";
+import { connectFromNet, PgNetConnectOptions, PgPool } from "@asla/pg";
 
-export const dbPool = new PgDbQueryPool(() => {
-  let url = ENV.DATABASE_URL;
-  if (!url) {
-    if (ENV.MODE === RunMode.Test || ENV.MODE === RunMode.E2E) {
-      url = "postgresql://postgres@localhost:5432/ijia_test";
-      console.warn("未配置 DATABASE_URL环境变量, 将使用默认值：" + url);
-    } else {
-      throw new Error("未配置 DATABASE_URL环境变量");
-    }
+let currentConnectOption: PgNetConnectOptions | null = null;
+function getConnectOption(): PgNetConnectOptions {
+  if (currentConnectOption) return currentConnectOption;
+  let urlText = ENV.DATABASE_URL;
+
+  if (!urlText) {
+    throw new Error("未配置 DATABASE_URL环境变量");
   }
-  return url;
-});
+  const url = new URL(urlText);
+  currentConnectOption = {
+    hostname: url.hostname,
+    port: Number(url.port || 5432),
+    user: url.username,
+    password: url.password ? url.password : undefined,
+    database: url.pathname.slice(1),
+  };
+  return currentConnectOption;
+}
 
-setDbPoolConnect(dbPool.connect.bind(dbPool));
+export const dbPool = new PgPool({
+  maxConnections: 5,
+  create() {
+    const options = getConnectOption();
+    return connectFromNet(options);
+  },
+});
+setDbPool(dbPool);
+
+export async function resetDbPool(connectOption: PgNetConnectOptions) {
+  await dbPool.close();
+  currentConnectOption = connectOption;
+  dbPool.reopen();
+  return dbPool;
+}

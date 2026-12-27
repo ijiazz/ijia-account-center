@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { dbPool } from "@/db/client.ts";
 import { HttpError } from "@/common/errors.ts";
 import { hashPasswordBackEnd } from "../-services/password.ts";
@@ -20,11 +21,12 @@ export async function accountLoginByEmailCaptcha(email: string) {
 }
 
 export async function updateLastLoginTime(id: number) {
-  await dbPool.queryCount(
+  const q = statement(
     update("public.user")
       .set({ last_login_time: "now()" })
       .where([`id=${v(id)}`, "last_login_time < now()"]),
   );
+  await dbPool.query(q).rowCount();
 }
 async function loginCheck(user: LoginUserInfo | undefined, password?: string): Promise<number> {
   if (!user) throw new HttpError(401, { message: "账号或密码错误" });
@@ -42,18 +44,20 @@ async function expectPasswordIsEqual(user: LoginUserInfo, inputPassword?: string
   return typeof inputPassword === "string" && user.password === inputPassword;
 }
 function selectUser(where: string) {
+  const q = statement(
+    select<LoginUserInfo>({
+      user_id: "id",
+      password: true,
+      pwd_salt: true,
+      in_blacklist: `EXISTS ${select("1").from("user_blacklist").where("user_id = u.id").toSelect()}`,
+    })
+      .from("public.user", { as: "u" })
+      .where(["NOT is_deleted", where])
+      .limit(1),
+  );
   return dbPool
-    .queryRows(
-      select<LoginUserInfo>({
-        user_id: "id",
-        password: true,
-        pwd_salt: true,
-        in_blacklist: `EXISTS ${select("1").from("user_blacklist").where("user_id = u.id").toSelect()}`,
-      })
-        .from("public.user", { as: "u" })
-        .where(["NOT is_deleted", where])
-        .limit(1),
-    )
+    .query(q)
+    .rows()
     .then((rows) => rows[0]);
 }
 type LoginUserInfo = {

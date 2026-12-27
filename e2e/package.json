@@ -7,14 +7,15 @@
     "e2e:local": "playwright test --ui",
     "e2e:run": "playwright test -c playwright.config.ts",
     "ci:install-browser": "playwright install chromium --with-deps",
-    "install-all": "playwright install chromium webkit firefox --with-deps"
+    "install-all": "playwright install chromium webkit --with-deps"
   },
   "devDependencies": {
     "@asla/hofetch": "jsr:@asla/hofetch@^0.0.2",
-    "@asla/pg": "jsr:@asla/pg@^0.2.4",
+    "@asla/pg": "catalog:",
     "@asla/yoursql": "^0.13.1",
     "@ijia/account-dto": "workspace:*",
-    "@ijia/school-db": "jsr:@ijia/school-db@^0.0.4",
+    "@ijia/data-store": "^0.0.6-beta.0",
+    "@ijia/school-db": "npm:@ijia/data-store@^0.0.6-beta.0",
     "@playwright/test": "^1.55.0"
   }
 }

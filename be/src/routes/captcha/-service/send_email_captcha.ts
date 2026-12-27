@@ -1,7 +1,8 @@
+import { statement } from "@/db/statement.ts";
 import { dbPool } from "@/db/client.ts";
 import { CaptchaEmail, emailCaptchaService } from "./Email.service.ts";
 import { createEmailCodeHtmlContent } from "./signup-email-code.ts";
-import { APP_NAME, appConfig } from "@/config.ts";
+import { APP_NAME } from "@/config.ts";
 import { select } from "@asla/yoursql";
 import { v } from "@/sql/utils.ts";
 import { EmailCaptchaActionType, EmailCaptchaQuestion } from "@ijia/account-dto";
@@ -67,11 +68,12 @@ export async function sendEmailCaptcha(
 
 // 有一些需要用户有效
 export async function checkEmailExists(email: string): Promise<number | undefined> {
-  const [account] = await dbPool.queryRows(
+  const q = statement(
     select<{ email: string; id: number }>({ email: true, id: true })
       .from("public.user")
       .where(`email=${v(email)}`)
       .limit(1),
   );
+  const account = await dbPool.query(q).firstRow();
   return account?.id;
 }

@@ -1,3 +1,4 @@
+import { statement } from "@/db/statement.ts";
 import { beforeEach, expect } from "vitest";
 import { Context, test } from "../fixtures/hono.ts";
 import captchaRoutes, { imageCaptchaService } from "@/routes/captcha.ts";
@@ -10,7 +11,7 @@ beforeEach<Context>(async ({ hono, ijiaDbPool }) => {
   await initCaptcha();
 });
 
-test("创建验证码会话并验证", async function ({ api }) {
+test("创建验证码会话并验证", async function ({ api, ijiaDbPool }) {
   const result = await api["/captcha/image"].post();
 
   const { yes, no, all } = await imageCaptchaService.getAnswer(result.sessionId);
@@ -24,7 +25,7 @@ test("创建验证码会话并验证", async function ({ api }) {
   expect(isPass).toBe(true);
   await expect(imageCaptchaService.imageCaptcha.get(result.sessionId), "验证通过后被删除").resolves.toBeUndefined();
 });
-test("验证错误", async function ({ api }) {
+test("验证错误", async function ({ api, ijiaDbPool }) {
   const result = await api["/captcha/image"].post();
 
   const { no } = await imageCaptchaService.getAnswer(result.sessionId);
@@ -52,7 +53,7 @@ test("允许选择不确定的选项", async function ({ api, ijiaDbPool }) {
     .where(`id in (${unknownId.map((id) => v(id)).join(", ")})`)
     .orderBy("id");
 
-  const old = await ijiaDbPool.queryRows(unknownItems);
+  const old = await ijiaDbPool.query(statement(unknownItems)).rows();
   expect(
     old.map((item) => ({ yes_count: item.yes_count, no_count: item.no_count })),
     "初始值为0",
@@ -65,7 +66,7 @@ test("允许选择不确定的选项", async function ({ api, ijiaDbPool }) {
 
   expect(isPass).toBe(true);
 
-  const news = await ijiaDbPool.queryRows(unknownItems);
+  const news = await ijiaDbPool.query(statement(unknownItems)).rows();
 
   expect(
     news.map((item) => item.yes_count),
